@@ -222,6 +222,15 @@ class OptionalColumns {
       optionalColumns?.unshift(...mandatoryColumns);
     }
 
+    // Always add the static column for Cumulative Match % as a mandatory column at the start
+    optionalColumns.unshift({
+      accessorKey: "totalMatchPercentage",
+      header: () => <div>Cumulative Match %</div>,
+      cell: ({ row }) => <span>{row.getValue("totalMatchPercentage")}</span>,
+      enableSorting: false,
+      enableHiding: true
+    });
+
     if (filters?.costOfAssociation) {
       let associationValues: TAssociation;
       const associationValueColumn: CustomColumnDef<TSchemaType> = createDynamicColumn<TSchemaType>(
