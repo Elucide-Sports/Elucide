@@ -178,6 +178,7 @@ export class AthleteResponseDTO {
     id?: string;
     name?: string;
   };
+  lastDataPointFetch?: Date | null;
 
   static toResponse(athleteDetails: TAthleteDetails): AthleteResponseDTO {
     const athleteDTO = new AthleteResponseDTO();
@@ -361,6 +362,7 @@ export class AthleteResponseDTO {
       id: athleteDetails.dashapp_states?.id.toString(),
       name: athleteDetails.dashapp_states?.state,
     };
+    athleteDTO.lastDataPointFetch = athleteDetails.last_data_point_fetch;
 
     return athleteDTO;
   }
