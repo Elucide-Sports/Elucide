@@ -196,6 +196,7 @@ class FilterService {
       } & { associationValues: TAssociation[] };
 
       let totalFilterMatchCount: number = 0;
+      let totalFilterCount: number = 0;
 
       const brandIds = filters?.brandIds;
       const teamIds = filters?.teamIds;
@@ -275,6 +276,7 @@ class FilterService {
             return ageIds?.value.includes(age.id) ? count + 1 : count;
           }, 0) ?? 0;
         totalFilterMatchCount += ageMatchCount;
+        totalFilterCount += ageIds.value.length;
         finalObj.age = ((ageMatchCount / ageIds.value.length) * 100).toFixed(2) + "%";
       }
 
@@ -304,6 +306,7 @@ class FilterService {
             return genderIds.value.includes(gender.id) ? count + 1 : count;
           }, 0) ?? 0;
         totalFilterMatchCount += genderMatchCount;
+        totalFilterCount += genderIds.value.length;
         finalObj.gender = ((genderMatchCount / genderIds.value.length) * 100).toFixed(2) + "%";
       }
 
@@ -367,6 +370,7 @@ class FilterService {
             return primaryMarketIds.value.includes(primaryMarket.id) ? count + 1 : count;
           }, 0) ?? 0;
         totalFilterMatchCount += primaryMarketMatchCount;
+        totalFilterCount += primaryMarketIds.value.length;
         finalObj.primaryKeyMarket = ((primaryMarketMatchCount / primaryMarketIds.value.length) * 100).toFixed(2) + "%";
       }
 
@@ -381,6 +385,7 @@ class FilterService {
             return secondaryMarketIds.value.includes(secondaryMarket.id) ? count + 1 : count;
           }, 0) ?? 0;
         totalFilterMatchCount += secondaryMarketMatchCount;
+        totalFilterCount += secondaryMarketIds.value.length;
         finalObj.secondaryKeyMarket =
           ((secondaryMarketMatchCount / secondaryMarketIds.value.length) * 100).toFixed(2) + "%";
       }
@@ -391,6 +396,7 @@ class FilterService {
             return tertiaryIds.value.includes(tertiary.id) ? count + 1 : count;
           }, 0) ?? 0;
         totalFilterMatchCount += tertiaryMatchCount;
+        totalFilterCount += tertiaryIds.value.length;
         finalObj.tertiary = ((tertiaryMatchCount / tertiaryIds.value.length) * 100).toFixed(2) + "%";
       }
 
@@ -405,6 +411,7 @@ class FilterService {
             return primaryMarketingPlatformIds.value.includes(platform.id) ? count + 1 : count;
           }, 0) ?? 0;
         totalFilterMatchCount += primaryMarketingPlatformMatchCount;
+        totalFilterCount += primaryMarketingPlatformIds.value.length;
         finalObj.primaryMarketingPlatform =
           ((primaryMarketingPlatformMatchCount / primaryMarketingPlatformIds.value.length) * 100).toFixed(2) + "%";
       }
@@ -420,6 +427,7 @@ class FilterService {
             return secondaryMarketingPlatformIds.value.includes(platform.id) ? count + 1 : count;
           }, 0) ?? 0;
         totalFilterMatchCount += secondaryMarketingPlatformMatchCount;
+        totalFilterCount += secondaryMarketingPlatformIds.value.length;
         finalObj.secondaryMarketingPlatform =
           ((secondaryMarketingPlatformMatchCount / secondaryMarketingPlatformIds.value.length) * 100).toFixed(2) + "%";
       }
@@ -513,6 +521,7 @@ class FilterService {
             return leagueOwnerIds.value.includes(owner.id) ? count + 1 : count;
           }, 0) ?? 0;
         totalFilterMatchCount += leagueOwnerMatchCount;
+        totalFilterCount += leagueOwnerIds.value.length;
         finalObj.leagueOwners = ((leagueOwnerMatchCount / leagueOwnerIds.value.length) * 100).toFixed(2) + "%";
       }
 
@@ -522,6 +531,7 @@ class FilterService {
             return nccsIds.value.includes(nccs.id) ? count + 1 : count;
           }, 0) ?? 0;
         totalFilterMatchCount += nccsMatchCount;
+        totalFilterCount += nccsIds.value.length;
         finalObj.nccs = ((nccsMatchCount / nccsIds.value.length) * 100).toFixed(2) + "%";
       }
 
@@ -560,6 +570,7 @@ class FilterService {
             return subPersonalityTraitIds.value.includes(subTrait?.id) ? count + 1 : count;
           }, 0) ?? 0;
         totalFilterMatchCount += subTraitMatchCount;
+        totalFilterCount += subPersonalityTraitIds.value.length;
         finalObj.subPersonalityTraits =
           ((subTraitMatchCount / subPersonalityTraitIds.value.length) * 100).toFixed(2) + "%";
       }
@@ -596,6 +607,7 @@ class FilterService {
             return tierIds.value.includes(tier.id) ? count + 1 : count;
           }, 0) ?? 0;
         totalFilterMatchCount += tierMatchCount;
+        totalFilterCount += tierIds.value.length;
         finalObj.tiers = ((tierMatchCount / tierIds.value.length) * 100).toFixed(2) + "%";
       }
 
@@ -801,6 +813,12 @@ class FilterService {
         })
           ? matched
           : notMatched;
+      }
+      // Add cumulative match percentage
+      if (totalFilterCount > 0) {
+        finalObj.totalMatchPercentage = ((totalFilterMatchCount / totalFilterCount) * 100).toFixed(2) + "%";
+      } else {
+        finalObj.totalMatchPercentage = "0%";
       }
 
       return finalObj;
